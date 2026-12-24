@@ -79,7 +79,7 @@ export function createApp(context) {
   );
   const origins = (
     process.env.CORS_ORIGINS ||
-    "http://localhost:3000,http://127.0.0.1:3000,https://bharath-delight-foods.pages.dev,*.pages.dev,https://bharath-delight-foods.netlify.app,*.netlify.app"
+    "http://localhost:3000,http://127.0.0.1:3000,https://bharathdelightfoods.com,https://www.bharathdelightfoods.com,https://bharath-delight-foods.pages.dev,*.pages.dev,https://bharath-delight-foods.netlify.app,*.netlify.app"
   )
     .split(",")
     .map((value) => value.trim().replace(/\/$/, ""));
@@ -89,6 +89,8 @@ export function createApp(context) {
         if (!origin) return callback(null, true);
         const cleanOrigin = origin.replace(/\/$/, "");
         const isAllowed =
+          cleanOrigin === "https://bharathdelightfoods.com" ||
+          cleanOrigin === "https://www.bharathdelightfoods.com" ||
           cleanOrigin.endsWith(".pages.dev") ||
           cleanOrigin.endsWith(".netlify.app") ||
           origins.some((allowed) => {

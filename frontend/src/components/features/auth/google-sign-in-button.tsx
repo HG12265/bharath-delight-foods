@@ -131,13 +131,17 @@ export const GoogleSignInButton: React.FC<GoogleSignInButtonProps> = ({
       // Clear container before rendering
       containerRef.current.innerHTML = "";
 
+      // Google Identity Services expects a numeric pixel width (200–400), not "100%"
+      const rawWidth = containerRef.current.clientWidth || 320;
+      const buttonWidth = Math.min(400, Math.max(200, Math.floor(rawWidth)));
+
       window.google.accounts.id.renderButton(containerRef.current, {
         type: "standard",
         theme: "outline",
         size: "large",
         text: mode === "signup" ? "signup_with" : "signin_with",
         shape: "rectangular",
-        width: "100%",
+        width: buttonWidth,
         logo_alignment: "left",
       });
     } catch {
